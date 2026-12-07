@@ -12,8 +12,12 @@
 <meta property="og:title" content="Pexo, software a medida">
 <meta property="og:description" content="Software a medida para empresas de Uruguay. Hablás directo con quien lo programa.">
 <meta property="og:locale" content="es_UY">
+<meta property="og:image" content="https://pexouy.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -0 96 96'%3E%3Cg fill='%2314162B'%3E%3Cpath d='M0 0h12v12H0zM14 0h12v12H14zM28 0h12v12H28zM42 0h12v12H42zM0 14h12v12H0zM56 14h12v12H56zM0 28h12v12H0zM56 28h12v12H56zM0 42h12v12H0zM14 42h12v12H14zM28 42h12v12H28zM42 42h12v12H42zM0 56h12v12H0zM0 70h12v12H0zM0 84h12v12H0z'/%3E%3C/g%3E%3Cpath fill='%233D5AFE' d='M42 84h12v12H42z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -14 124 124'%3E%3Cg fill='%2314162B'%3E%3Crect x='28' y='14' width='12' height='12'/%3E%3Crect x='42' y='14' width='12' height='12'/%3E%3Crect x='56' y='14' width='12' height='12'/%3E%3Crect x='14' y='28' width='12' height='12'/%3E%3Crect x='42' y='28' width='12' height='12'/%3E%3Crect x='56' y='28' width='12' height='12'/%3E%3Crect x='70' y='28' width='12' height='12'/%3E%3Crect x='0' y='42' width='12' height='12'/%3E%3Crect x='14' y='42' width='12' height='12'/%3E%3Crect x='28' y='42' width='12' height='12'/%3E%3Crect x='42' y='42' width='12' height='12'/%3E%3Crect x='56' y='42' width='12' height='12'/%3E%3Crect x='70' y='42' width='12' height='12'/%3E%3Crect x='84' y='42' width='12' height='12'/%3E%3Crect x='14' y='56' width='12' height='12'/%3E%3Crect x='28' y='56' width='12' height='12'/%3E%3Crect x='42' y='56' width='12' height='12'/%3E%3Crect x='56' y='56' width='12' height='12'/%3E%3Crect x='70' y='56' width='12' height='12'/%3E%3Crect x='28' y='70' width='12' height='12'/%3E%3Crect x='42' y='70' width='12' height='12'/%3E%3Crect x='56' y='70' width='12' height='12'/%3E%3Crect x='98' y='28' width='12' height='12'/%3E%3Crect x='98' y='42' width='12' height='12'/%3E%3Crect x='98' y='56' width='12' height='12'/%3E%3Crect x='112' y='14' width='12' height='12'/%3E%3Crect x='112' y='70' width='12' height='12'/%3E%3C/g%3E%3Crect x='28' y='28' width='12' height='12' fill='%233D5AFE'/%3E%3C/svg%3E%0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -119,6 +123,7 @@ details p{padding:0 0 20px;color:var(--soft);max-width:62ch}
 .facts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
 .facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:16px}
 .facts span{color:#B9BDD6}
+.facts a,#msg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .tbd{display:inline-block;font:500 13px "JetBrains Mono",monospace;border:1.5px dashed #7C93FF;color:#C9D2FF;border-radius:6px;padding:3px 10px}
 form{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -133,6 +138,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;paddin
 footer .logo svg{height:24px}
 footer .logo{color:#F6F5F0;--cur:#7C93FF}
 footer .sp{margin-left:auto}
+footer .wrap>a:not(.logo){color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.code{position:relative;width:auto;margin:-40px 12px 0 auto;max-width:92%}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.route::before,.route::after{display:none}}
 @media(max-width:760px){.hero .top,.head,.contact{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.svc div,.svc div:nth-child(even){padding:24px 0;border-left:0}nav .links{display:none}nav .btn{margin-left:auto}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpi strong{font-size:20px}.rows td:nth-child(2){display:none}.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.code{margin:-24px 0 0 auto;max-width:100%}}
@@ -140,11 +146,11 @@ footer .sp{margin-left:auto}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="wm" viewBox="-50 -630 2806 950"><path class="ltx" fill="currentColor" d="M70 200V-496H194V-436H212Q229 -465 265.0 -487.5Q301 -510 368 -510Q428 -510 479.0 -480.5Q530 -451 561.0 -394.0Q592 -337 592 -256V-240Q592 -159 561.0 -102.0Q530 -45 479.0 -15.5Q428 14 368 14Q323 14 292.5 3.5Q262 -7 243.5 -23.5Q225 -40 214 -57H196V200ZM330 -96Q389 -96 427.5 -133.5Q466 -171 466 -243V-253Q466 -325 427.0 -362.5Q388 -400 330 -400Q272 -400 233.0 -362.5Q194 -325 194 -253V-243Q194 -171 233.0 -133.5Q272 -96 330 -96Z M889.0 14Q815.0 14 758.5 -17.5Q702.0 -49 670.5 -106.5Q639.0 -164 639.0 -242V-254Q639.0 -332 670.0 -389.5Q701.0 -447 757.0 -478.5Q813.0 -510 887.0 -510Q960.0 -510 1014.0 -477.5Q1068.0 -445 1098.0 -387.5Q1128.0 -330 1128.0 -254V-211H767.0Q769.0 -160 805.0 -128.0Q841.0 -96 893.0 -96Q946.0 -96 971.0 -119.0Q996.0 -142 1009.0 -170L1112.0 -116Q1098.0 -90 1071.5 -59.5Q1045.0 -29 1001.0 -7.5Q957.0 14 889.0 14ZM768.0 -305H1000.0Q996.0 -348 965.5 -374.0Q935.0 -400 886.0 -400Q835.0 -400 805.0 -374.0Q775.0 -348 768.0 -305Z M1151.0 0 1331.0 -250 1153.0 -496H1299.0L1412.0 -331H1430.0L1543.0 -496H1689.0L1511.0 -250L1691.0 0H1543.0L1430.0 -167H1412.0L1299.0 0Z M1978.0 14Q1904.0 14 1845.0 -16.0Q1786.0 -46 1752.0 -103.0Q1718.0 -160 1718.0 -240V-256Q1718.0 -336 1752.0 -393.0Q1786.0 -450 1845.0 -480.0Q1904.0 -510 1978.0 -510Q2052.0 -510 2111.0 -480.0Q2170.0 -450 2204.0 -393.0Q2238.0 -336 2238.0 -256V-240Q2238.0 -160 2204.0 -103.0Q2170.0 -46 2111.0 -16.0Q2052.0 14 1978.0 14ZM1978.0 -98Q2036.0 -98 2074.0 -135.5Q2112.0 -173 2112.0 -243V-253Q2112.0 -323 2074.5 -360.5Q2037.0 -398 1978.0 -398Q1920.0 -398 1882.0 -360.5Q1844.0 -323 1844.0 -253V-243Q1844.0 -173 1882.0 -135.5Q1920.0 -98 1978.0 -98Z"/><rect style="fill:var(--cur,var(--sig))" x="2272" y="-125" width="364" height="125"/></symbol>
+<symbol id="wm" viewBox="-50 -630 3408 950"><path class="ltx" fill="currentColor" d="M70 200V-496H194V-436H212Q229 -465 265.0 -487.5Q301 -510 368 -510Q428 -510 479.0 -480.5Q530 -451 561.0 -394.0Q592 -337 592 -256V-240Q592 -159 561.0 -102.0Q530 -45 479.0 -15.5Q428 14 368 14Q323 14 292.5 3.5Q262 -7 243.5 -23.5Q225 -40 214 -57H196V200ZM330 -96Q389 -96 427.5 -133.5Q466 -171 466 -243V-253Q466 -325 427.0 -362.5Q388 -400 330 -400Q272 -400 233.0 -362.5Q194 -325 194 -253V-243Q194 -171 233.0 -133.5Q272 -96 330 -96Z M889.0 14Q815.0 14 758.5 -17.5Q702.0 -49 670.5 -106.5Q639.0 -164 639.0 -242V-254Q639.0 -332 670.0 -389.5Q701.0 -447 757.0 -478.5Q813.0 -510 887.0 -510Q960.0 -510 1014.0 -477.5Q1068.0 -445 1098.0 -387.5Q1128.0 -330 1128.0 -254V-211H767.0Q769.0 -160 805.0 -128.0Q841.0 -96 893.0 -96Q946.0 -96 971.0 -119.0Q996.0 -142 1009.0 -170L1112.0 -116Q1098.0 -90 1071.5 -59.5Q1045.0 -29 1001.0 -7.5Q957.0 14 889.0 14ZM768.0 -305H1000.0Q996.0 -348 965.5 -374.0Q935.0 -400 886.0 -400Q835.0 -400 805.0 -374.0Q775.0 -348 768.0 -305Z M1151.0 0 1331.0 -250 1153.0 -496H1299.0L1412.0 -331H1430.0L1543.0 -496H1689.0L1511.0 -250L1691.0 0H1543.0L1430.0 -167H1412.0L1299.0 0Z M1978.0 14Q1904.0 14 1845.0 -16.0Q1786.0 -46 1752.0 -103.0Q1718.0 -160 1718.0 -240V-256Q1718.0 -336 1752.0 -393.0Q1786.0 -450 1845.0 -480.0Q1904.0 -510 1978.0 -510Q2052.0 -510 2111.0 -480.0Q2170.0 -450 2204.0 -393.0Q2238.0 -336 2238.0 -256V-240Q2238.0 -160 2204.0 -103.0Q2170.0 -46 2111.0 -16.0Q2052.0 14 1978.0 14ZM1978.0 -98Q2036.0 -98 2074.0 -135.5Q2112.0 -173 2112.0 -243V-253Q2112.0 -323 2074.5 -360.5Q2037.0 -398 1978.0 -398Q1920.0 -398 1882.0 -360.5Q1844.0 -323 1844.0 -253V-243Q1844.0 -173 1882.0 -135.5Q1920.0 -98 1978.0 -98Z"/><g style="fill:var(--cur,var(--sig))"><rect x="2566.8" y="-475.5" width="83.9" height="83.9"/><rect x="2664.7" y="-475.5" width="83.9" height="83.9"/><rect x="2762.5" y="-475.5" width="83.9" height="83.9"/><rect x="2468.9" y="-377.6" width="83.9" height="83.9"/><rect x="2664.7" y="-377.6" width="83.9" height="83.9"/><rect x="2762.5" y="-377.6" width="83.9" height="83.9"/><rect x="2860.4" y="-377.6" width="83.9" height="83.9"/><rect x="2371.0" y="-279.7" width="83.9" height="83.9"/><rect x="2468.9" y="-279.7" width="83.9" height="83.9"/><rect x="2566.8" y="-279.7" width="83.9" height="83.9"/><rect x="2664.7" y="-279.7" width="83.9" height="83.9"/><rect x="2762.5" y="-279.7" width="83.9" height="83.9"/><rect x="2860.4" y="-279.7" width="83.9" height="83.9"/><rect x="2958.3" y="-279.7" width="83.9" height="83.9"/><rect x="2468.9" y="-181.8" width="83.9" height="83.9"/><rect x="2566.8" y="-181.8" width="83.9" height="83.9"/><rect x="2664.7" y="-181.8" width="83.9" height="83.9"/><rect x="2762.5" y="-181.8" width="83.9" height="83.9"/><rect x="2860.4" y="-181.8" width="83.9" height="83.9"/><rect x="2566.8" y="-83.9" width="83.9" height="83.9"/><rect x="2664.7" y="-83.9" width="83.9" height="83.9"/><rect x="2762.5" y="-83.9" width="83.9" height="83.9"/><rect x="3056.2" y="-377.6" width="83.9" height="83.9"/><rect x="3056.2" y="-279.7" width="83.9" height="83.9"/><rect x="3056.2" y="-181.8" width="83.9" height="83.9"/><rect x="3154.1" y="-475.5" width="83.9" height="83.9"/><rect x="3154.1" y="-83.9" width="83.9" height="83.9"/></g><rect x="2566.8" y="-377.6" width="83.9" height="83.9" fill="#14162B"/></symbol>
 </defs></svg>
 
 <nav aria-label="Principal"><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Pexo, inicio"><svg viewBox="-50 -630 2806 950"><use href="#wm"/></svg></a>
+  <a class="logo" href="#inicio" aria-label="Pexo, inicio"><svg viewBox="0 0 3408 950"><use href="#wm"/></svg></a>
   <div class="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn main" href="#contacto">Contame tu proyecto</a>
 </div></nav>
@@ -202,8 +208,9 @@ footer .sp{margin-left:auto}
     <h2>Contame qué querés resolver</h2>
     <p class="lead">Una planilla que ya no da más, un proceso que se hace a mano, una idea de app. Escribime y coordinamos una charla.</p>
     <ul class="facts">
-      <li><span>Correo</span><b class="tbd">Pendiente: correo de contacto</b></li>
+      <li><span>Correo</span><b><a href="mailto:santi@pexouy.com">santi@pexouy.com</a></b></li>
       <li><span>WhatsApp</span><b class="tbd">Pendiente: número</b></li>
+      <li><span>Instagram</span><b><a href="https://www.instagram.com/pexouy/" target="_blank" rel="noopener">@pexouy</a></b></li>
       <li><span>Dónde</span><b>Montevideo, Uruguay</b></li>
     </ul>
   </div>
@@ -214,14 +221,16 @@ footer .sp{margin-left:auto}
     </div>
     <label for="correo">Correo<input id="correo" name="correo" type="email" autocomplete="email" required></label>
     <label for="mensaje">¿Qué necesitás?<textarea id="mensaje" name="mensaje" required></textarea></label>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button class="btn main" type="submit">Enviar</button>
     <p id="msg" role="status"></p>
   </form>
 </div></section>
 
 <footer class="dark"><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Pexo"><svg viewBox="-50 -630 2806 950"><use href="#wm"/></svg></a>
+  <a class="logo" href="#inicio" aria-label="Pexo"><svg viewBox="0 0 3408 950"><use href="#wm"/></svg></a>
   <span>Pexo SAS · Montevideo, Uruguay · pexouy.com</span>
+  <a href="https://www.instagram.com/pexouy/" target="_blank" rel="noopener">Instagram @pexouy</a>
   <span class="tbd">Pendiente: RUT</span>
   <span class="sp">© 2026 Pexo SAS</span>
 </div></footer>
@@ -262,7 +271,12 @@ f.addEventListener('submit',e=>{
   e.preventDefault();
   const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
   if(bad){msg.className='err';msg.textContent='Revisá el campo "'+bad.closest('label').firstChild.textContent.trim()+'".';bad.focus();return;}
-  msg.className='';msg.textContent='Vista previa: el formulario todavía no está conectado a un correo, así que este mensaje no se envió.';
+  const btn=f.querySelector('button');btn.disabled=true;msg.className='';msg.textContent='Enviando…';
+  const d=Object.fromEntries(new FormData(f));d._subject='Nuevo contacto desde pexouy.com: '+d.nombre;d._replyto=d.correo;d._template='table';
+  fetch('https://formsubmit.co/ajax/santi@pexouy.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;f.reset();msg.textContent='¡Gracias! Te respondo en breve.';})
+    .catch(()=>{msg.className='err';msg.innerHTML='No se pudo enviar. Escribime a <a href="mailto:santi@pexouy.com">santi@pexouy.com</a>.';})
+    .finally(()=>{btn.disabled=false;});
 });
 }
 </script>
