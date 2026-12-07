@@ -119,6 +119,7 @@ details p{padding:0 0 20px;color:var(--soft);max-width:62ch}
 .facts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
 .facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:16px}
 .facts span{color:#B9BDD6}
+.facts a,#msg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .tbd{display:inline-block;font:500 13px "JetBrains Mono",monospace;border:1.5px dashed #7C93FF;color:#C9D2FF;border-radius:6px;padding:3px 10px}
 form{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -202,7 +203,7 @@ footer .sp{margin-left:auto}
     <h2>Contame qué querés resolver</h2>
     <p class="lead">Una planilla que ya no da más, un proceso que se hace a mano, una idea de app. Escribime y coordinamos una charla.</p>
     <ul class="facts">
-      <li><span>Correo</span><b class="tbd">Pendiente: correo de contacto</b></li>
+      <li><span>Correo</span><b><a href="mailto:santi@pexouy.com">santi@pexouy.com</a></b></li>
       <li><span>WhatsApp</span><b class="tbd">Pendiente: número</b></li>
       <li><span>Dónde</span><b>Montevideo, Uruguay</b></li>
     </ul>
@@ -214,6 +215,7 @@ footer .sp{margin-left:auto}
     </div>
     <label for="correo">Correo<input id="correo" name="correo" type="email" autocomplete="email" required></label>
     <label for="mensaje">¿Qué necesitás?<textarea id="mensaje" name="mensaje" required></textarea></label>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button class="btn main" type="submit">Enviar</button>
     <p id="msg" role="status"></p>
   </form>
@@ -262,7 +264,12 @@ f.addEventListener('submit',e=>{
   e.preventDefault();
   const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
   if(bad){msg.className='err';msg.textContent='Revisá el campo "'+bad.closest('label').firstChild.textContent.trim()+'".';bad.focus();return;}
-  msg.className='';msg.textContent='Vista previa: el formulario todavía no está conectado a un correo, así que este mensaje no se envió.';
+  const btn=f.querySelector('button');btn.disabled=true;msg.className='';msg.textContent='Enviando…';
+  const d=Object.fromEntries(new FormData(f));d._subject='Nuevo contacto desde pexouy.com: '+d.nombre;d._replyto=d.correo;d._template='table';
+  fetch('https://formsubmit.co/ajax/santi@pexouy.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;f.reset();msg.textContent='¡Gracias! Te respondo en breve.';})
+    .catch(()=>{msg.className='err';msg.innerHTML='No se pudo enviar. Escribime a <a href="mailto:santi@pexouy.com">santi@pexouy.com</a>.';})
+    .finally(()=>{btn.disabled=false;});
 });
 }
 </script>
