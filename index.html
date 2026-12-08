@@ -77,8 +77,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .side b{font:700 16px "Space Grotesk",sans-serif;padding:0 10px 12px}
 .side a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--soft)}
 .side a.on{background:var(--mist);color:var(--ink);font-weight:600}
-.main{padding:18px 20px;display:grid;gap:16px;align-content:start}
-.main h4{margin:0;font:700 19px "Space Grotesk",sans-serif}
+.app .main{padding:18px 20px;display:grid;gap:16px;align-content:start}
+.app .main h4{margin:0;font:700 19px "Space Grotesk",sans-serif}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .kpi small{display:block;font-size:13px;color:var(--soft)}
@@ -165,6 +165,29 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
 @media(max-width:900px){.code{position:relative;width:auto;margin:-40px 12px 0 auto;max-width:92%}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.route::before,.route::after{display:none}}
 @media(max-width:760px){.hero .top,.head,.contact{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.svc div,.svc div:nth-child(even){padding:24px 0;border-left:0}nav .links{display:none}nav .btn{margin-left:auto}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpi strong{font-size:20px}.rows td:nth-child(2){display:none}.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.code{margin:-24px 0 0 auto;max-width:100%}}
+.menu{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;padding:0;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.menu:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+nav .btn .corto{display:none}
+@media(max-width:760px){
+  nav .wrap{gap:12px;flex-wrap:nowrap}
+  nav .menu{display:inline-flex}
+  nav .links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:4px max(5vw,16px) 8px}
+  nav .links.open a{display:flex;align-items:center;min-height:48px;font-size:16px;color:var(--ink)}
+}
+@media(max-width:480px){
+  nav .btn .largo{display:none}
+  nav .btn .corto{display:inline}
+  .app .main{padding:16px 14px}
+  .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+  .kpi{padding:10px 8px}
+  .kpi strong{font-size:18px;white-space:nowrap}
+}
+@media(max-width:760px),(pointer:coarse){
+  .logo{min-height:44px}
+  .hero .alt a,.facts a,#msg a,footer .wrap>a:not(.logo){display:inline-block;padding-block:11px;line-height:22px}
+  .facts{gap:0}
+  .facts li{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -175,8 +198,9 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
 
 <nav aria-label="Principal"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Pexo, inicio"><svg viewBox="0 0 3408 950"><use href="#wm"/></svg></a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a></div>
-  <a class="btn main" href="#contacto">Contame tu proyecto</a>
+  <div class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn main" href="#contacto"><span class="largo">Contame tu proyecto</span><span class="corto">Contacto</span></a>
+  <button class="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
@@ -308,6 +332,11 @@ document.getElementById('why').innerHTML=why.map(s=>`<div><h3>${s[0]}</h3><p>${s
 document.getElementById('pain').innerHTML=pain.map(p=>`<div><p class="was">${p[0]}</p><p class="now">${p[1]}</p></div>`).join('');
 document.getElementById('chips').innerHTML=tipos.map((t,i)=>`<label for="tipo${i}"><input type="radio" name="tipo" id="tipo${i}" value="${t}"><span>${t}</span></label>`).join('');
 document.getElementById('faq').innerHTML=faq.map((s,i)=>`<details${i?'':' open'}><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+const menu=document.querySelector('.menu'),links=document.getElementById('links');
+const abrir=v=>{links.classList.toggle('open',v);menu.setAttribute('aria-expanded',v);};
+menu.addEventListener('click',()=>abrir(!links.classList.contains('open')));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&(!links.contains(e.target)||e.target.closest('a')))abrir(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){abrir(false);menu.focus();}});
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 f.addEventListener('submit',e=>{
   e.preventDefault();
